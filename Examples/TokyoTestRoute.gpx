@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="RelocRewrite sample" xmlns="http://www.topografix.com/GPX/1/1">
+  <wpt lat="35.681236" lon="139.767125"><ele>12</ele><time>2026-01-01T00:00:00Z</time><name>Test point A</name></wpt>
+  <wpt lat="35.681500" lon="139.766900"><ele>12</ele><time>2026-01-01T00:00:25Z</time><name>Test point B</name></wpt>
+  <wpt lat="35.681800" lon="139.766500"><ele>12</ele><time>2026-01-01T00:01:00Z</time><name>Test point C</name></wpt>
+</gpx>

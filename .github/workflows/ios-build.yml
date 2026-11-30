@@ -1,0 +1,79 @@
+name: Build Reloc Rewrite iOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    name: Test and build unsigned iOS IPA
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Record toolchain
+        run: |
+          mkdir -p artifacts/logs
+          {
+            xcodebuild -version
+            xcodebuild -showsdks
+            swift --version
+          } 2>&1 | tee artifacts/logs/toolchain.txt
+      - name: Run Swift core tests
+        shell: bash
+        run: |
+          set -o pipefail
+          swift test 2>&1 | tee artifacts/logs/swift-test.txt
+      - name: Build iPhone release app without signing
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project RelocRewrite.xcodeproj \
+            -scheme RelocRewrite \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/RelocDerivedData" \
+            -resultBundlePath "$RUNNER_TEMP/RelocBuild.xcresult" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build 2>&1 | tee artifacts/logs/xcodebuild.txt
+      - name: Package unsigned device IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/RelocDerivedData/Build/Products/Release-iphoneos/RelocRewrite.app"
+          test -f "$app/RelocRewrite"
+          file "$app/RelocRewrite" | tee artifacts/logs/binary.txt
+          mkdir -p "$RUNNER_TEMP/RelocIPA/Payload"
+          ditto "$app" "$RUNNER_TEMP/RelocIPA/Payload/RelocRewrite.app"
+          (cd "$RUNNER_TEMP/RelocIPA" && /usr/bin/zip -q -r -y "$GITHUB_WORKSPACE/artifacts/RelocRewrite-unsigned.ipa" Payload)
+          unzip -t artifacts/RelocRewrite-unsigned.ipa
+          shasum -a 256 artifacts/RelocRewrite-unsigned.ipa > artifacts/SHA256.txt
+      - name: Upload IPA
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: RelocRewrite-unsigned-ipa
+          path: |
+            artifacts/RelocRewrite-unsigned.ipa
+            artifacts/SHA256.txt
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload build diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: RelocRewrite-build-logs
+          path: artifacts/logs/
+          if-no-files-found: warn
+          retention-days: 7
