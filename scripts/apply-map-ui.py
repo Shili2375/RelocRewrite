@@ -15,6 +15,7 @@ TRANSLATIONS = {
 }
 KEYS = ["expand", "collapse", "expanded", "collapsed"]
 COPY_LABELS = {"en": "Copy place coordinates", "zh-Hans": "复制地点坐标", "zh-Hant": "複製地點座標", "ja": "場所の座標をコピー", "ko": "장소 좌표 복사", "ar": "نسخ إحداثيات المكان"}
+ROUTE_OPTIONS = {"en": "Route options", "zh-Hans": "路线选项", "zh-Hant": "路線選項", "ja": "ルートオプション", "ko": "경로 옵션", "ar": "خيارات المسار"}
 ALLOWED_UI = {"Reloc/UI/MapPickerView.swift", "Reloc/UI/RelocTheme.swift", "Reloc/UI/RelocApp.swift", "Reloc/UI/PlacesSheet.swift", "Reloc/UI/ProtocolLogsView.swift", "Reloc/UI/ConfigurationView.swift", "Reloc/UI/FavoriteEditorSheet.swift", "Reloc/UI/AntiSnapbackRulesSheet.swift", "Reloc/UI/JoystickPadView.swift", "Reloc/UI/WebMercatorMapView.swift"}
 
 def main():
@@ -55,6 +56,7 @@ def main():
         for key, value in zip(KEYS, translations):
             content += f'"pathlab.panel.{key}" = "{value}";\n'
         content += f'"pathlab.copy.place" = "{COPY_LABELS[lang]}";\n'
+        content += f'"pathlab.route.options" = "{ROUTE_OPTIONS[lang]}";\n'
         path.write_text(content, encoding="utf-8")
     subprocess.run(git + ["diff", "--exit-code", "HEAD", "--", "Reloc/Core"], check=True)
     changed = set(subprocess.check_output(git + ["diff", "--name-only", "HEAD", "--", "Reloc/UI"], text=True).splitlines())
