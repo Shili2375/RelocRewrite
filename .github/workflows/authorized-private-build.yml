@@ -1,0 +1,73 @@
+name: Authorized private Reloc build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  authorized-build:
+    if: ${{ github.event.repository.private == true }}
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Check out pinned upstream source
+        uses: actions/checkout@v4
+        with:
+          repository: Reukix/Reloc
+          ref: 31d43fbf108f0202c2188f699c5fa0e3b0a8bd67
+          persist-credentials: false
+          path: upstream
+      - name: Prepare project generator
+        run: command -v xcodegen >/dev/null || brew install xcodegen
+      - name: Stage separately issued, authorized MFi materials
+        working-directory: upstream
+        env:
+          MFI_CERTIFICATE_B64: ${{ secrets.MFI_CERTIFICATE_B64 }}
+          MFI_IDENTITY_B64: ${{ secrets.MFI_IDENTITY_B64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$MFI_CERTIFICATE_B64" && test -n "$MFI_IDENTITY_B64" || { echo "Authorized build inputs have not been configured."; exit 1; }
+          mkdir -p Reloc/Resources/MFi
+          printf '%s' "$MFI_CERTIFICATE_B64" | /usr/bin/base64 -D > Reloc/Resources/MFi/certificate.p7b
+          printf '%s' "$MFI_IDENTITY_B64" | /usr/bin/base64 -D > Reloc/Resources/MFi/identity.pk8
+          test -s Reloc/Resources/MFi/certificate.p7b
+          test -s Reloc/Resources/MFi/identity.pk8
+      - name: Generate and build original source
+        working-directory: upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodegen generate
+          xcodebuild build -project Reloc.xcodeproj -scheme Reloc -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/RelocAuthorized" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+      - name: Package private unsigned artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          APP="$RUNNER_TEMP/RelocAuthorized/Build/Products/Release-iphoneos/Reloc.app"
+          test -f "$APP/Reloc"
+          test -s "$APP/MFi/certificate.p7b"
+          test -s "$APP/MFi/identity.pk8"
+          mkdir -p "$RUNNER_TEMP/RelocPackage/Payload"
+          ditto "$APP" "$RUNNER_TEMP/RelocPackage/Payload/Reloc.app"
+          (cd "$RUNNER_TEMP/RelocPackage" && /usr/bin/zip -q -r -y "$RUNNER_TEMP/Reloc-authorized-unsigned.ipa" Payload)
+          unzip -tq "$RUNNER_TEMP/Reloc-authorized-unsigned.ipa"
+      - name: Upload private IPA only
+        if: ${{ success() && github.event.repository.private == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reloc-authorized-unsigned
+          path: ${{ runner.temp }}/Reloc-authorized-unsigned.ipa
+          retention-days: 1
+          if-no-files-found: error
+      - name: Remove staged material
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          rm -f upstream/Reloc/Resources/MFi/certificate.p7b upstream/Reloc/Resources/MFi/identity.pk8
+          rm -rf "$RUNNER_TEMP/RelocAuthorized" "$RUNNER_TEMP/RelocPackage"
+          rm -f "$RUNNER_TEMP/Reloc-authorized-unsigned.ipa"
