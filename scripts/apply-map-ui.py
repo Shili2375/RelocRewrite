@@ -15,7 +15,7 @@ TRANSLATIONS = {
 }
 KEYS = ["expand", "collapse", "expanded", "collapsed"]
 COPY_LABELS = {"en": "Copy place coordinates", "zh-Hans": "复制地点坐标", "zh-Hant": "複製地點座標", "ja": "場所の座標をコピー", "ko": "장소 좌표 복사", "ar": "نسخ إحداثيات المكان"}
-ALLOWED_UI = {"Reloc/UI/MapPickerView.swift", "Reloc/UI/RelocTheme.swift"}
+ALLOWED_UI = {"Reloc/UI/MapPickerView.swift", "Reloc/UI/RelocTheme.swift", "Reloc/UI/RelocApp.swift", "Reloc/UI/PlacesSheet.swift", "Reloc/UI/ProtocolLogsView.swift", "Reloc/UI/ConfigurationView.swift", "Reloc/UI/FavoriteEditorSheet.swift", "Reloc/UI/AntiSnapbackRulesSheet.swift", "Reloc/UI/JoystickPadView.swift", "Reloc/UI/WebMercatorMapView.swift"}
 
 def main():
     p = argparse.ArgumentParser()

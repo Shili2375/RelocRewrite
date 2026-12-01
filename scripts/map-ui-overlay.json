@@ -455,6 +455,174 @@
       "new": "                        .foregroundStyle(.secondary)\n                        .lineLimit(pathLabDetailsExpanded ? 3 : 1)\n                }\n                .frame(maxWidth: .infinity, alignment: .leading)",
       "start": "    private var fixedLocationCard: some View {",
       "end": "    private func distanceFromRealPill"
+    },
+    {
+      "path": "Reloc/UI/RelocApp.swift",
+      "old": "Label(L10n.tr(\"tab.location\"), systemImage: \"location.north.circle.fill\")",
+      "new": "Label(L10n.tr(\"tab.location\"), systemImage: \"map\")",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/RelocApp.swift",
+      "old": "Label(L10n.tr(\"tab.settings\"), systemImage: \"gearshape.fill\")",
+      "new": "Label(L10n.tr(\"tab.settings\"), systemImage: \"gearshape\")",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/ConfigurationView.swift",
+      "old": "            .navigationTitle(L10n.tr(\"settings.title\"))\n            .navigationBarTitleDisplayMode(.inline)",
+      "new": "            .formStyle(.grouped)\n            .navigationTitle(L10n.tr(\"settings.title\"))\n            .navigationBarTitleDisplayMode(.large)\n            .accessibilityIdentifier(\"pathlab.settings.page\")",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/ConfigurationView.swift",
+      "old": "                AntiSnapbackRulesSheet()\n            }",
+      "new": "                AntiSnapbackRulesSheet()\n                    .presentationDragIndicator(.visible)\n            }",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/PlacesSheet.swift",
+      "old": "            .navigationBarTitleDisplayMode(.inline)\n            .toolbar {",
+      "new": "            .navigationBarTitleDisplayMode(.inline)\n            .searchable(text: $searchQuery, placement: .navigationBarDrawer(displayMode: .always), prompt: L10n.tr(\"places.search.placeholder\"))\n            .toolbar {",
+      "start": "struct PlacesSheet: View {",
+      "end": "    // MARK: - Unified Top Controls Header"
+    },
+    {
+      "path": "Reloc/UI/PlacesSheet.swift",
+      "old": "            HStack(spacing: 8) {\n                Image(systemName: \"magnifyingglass\")\n                    .font(.subheadline.weight(.medium))\n                    .foregroundStyle(.secondary)\n                TextField(L10n.tr(\"places.search.placeholder\"), text: $searchQuery)\n                    .font(.subheadline)\n                    .textInputAutocapitalization(.never)\n                    .autocorrectionDisabled()\n                if !searchQuery.isEmpty {\n                    Button {\n                        searchQuery = \"\"\n                    } label: {\n                        Image(systemName: \"xmark.circle.fill\")\n                            .foregroundStyle(.secondary)\n                    }\n                    .buttonStyle(.plain)\n                }\n            }\n            .padding(.horizontal, 12)\n            .padding(.vertical, 8.5)\n            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))\n            .overlay(\n                RoundedRectangle(cornerRadius: 12, style: .continuous)\n                    .strokeBorder(Color(uiColor: .separator).opacity(0.28), lineWidth: 0.6)\n            )\n            .padding(.horizontal, 16)\n\n",
+      "new": "",
+      "start": "    private var topControlsHeader: some View {",
+      "end": "    private func groupFilterPill"
+    },
+    {
+      "path": "Reloc/UI/PlacesSheet.swift",
+      "old": "                FavoriteEditorSheet(viewModel: viewModel, favorite: fav)\n            }",
+      "new": "                FavoriteEditorSheet(viewModel: viewModel, favorite: fav)\n                    .presentationDragIndicator(.visible)\n            }",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/PlacesSheet.swift",
+      "old": "            .padding(.vertical, 6)\n            .background(selected ? RelocTheme.accent : Color(uiColor: .secondarySystemGroupedBackground), in: Capsule())",
+      "new": "            .frame(minHeight: 44)\n            .background(selected ? RelocTheme.accent : Color(uiColor: .secondarySystemGroupedBackground), in: Capsule())",
+      "start": "    private func groupFilterPill",
+      "end": "    // MARK: - Tab 0: Favorites"
+    },
+    {
+      "path": "Reloc/UI/PlacesSheet.swift",
+      "old": "            .foregroundStyle(selected ? .white : .primary)\n        }\n        .buttonStyle(.plain)\n    }",
+      "new": "            .foregroundStyle(selected ? .white : .primary)\n        }\n        .buttonStyle(PathLabPressStyle())\n        .accessibilityAddTraits(selected ? .isSelected : [])\n    }",
+      "start": "    private func groupFilterPill",
+      "end": "    // MARK: - Tab 0: Favorites"
+    },
+    {
+      "path": "Reloc/UI/FavoriteEditorSheet.swift",
+      "old": "                                .frame(width: 34, height: 34)\n                                .background(Color(uiColor: .tertiarySystemGroupedBackground), in: Circle())",
+      "new": "                                .frame(width: 44, height: 44)\n                                .background(Color(uiColor: .tertiarySystemGroupedBackground), in: Circle())",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/FavoriteEditorSheet.swift",
+      "old": "            .navigationTitle(L10n.tr(\"places.edit.title\"))",
+      "new": "            .formStyle(.grouped)\n            .navigationTitle(L10n.tr(\"places.edit.title\"))",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/AntiSnapbackRulesSheet.swift",
+      "old": "            .navigationTitle(L10n.tr(\"proxy_rules.title\"))",
+      "new": "            .formStyle(.grouped)\n            .navigationTitle(L10n.tr(\"proxy_rules.title\"))",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/ProtocolLogsView.swift",
+      "old": "                HStack(spacing: 8) {\n                    ForEach(LogCategory.allCases) { cat in\n                        let selected = categoryFilter == cat\n                        Button {\n                            RelocTheme.hapticLight()\n                            categoryFilter = cat\n                        } label: {\n                            Text(cat.title)\n                                .font(.caption.weight(.semibold))\n                                .padding(.horizontal, 12)\n                                .padding(.vertical, 6)\n                                .background(selected ? RelocTheme.accent : Color.secondary.opacity(0.12), in: Capsule())\n                                .foregroundStyle(selected ? .white : .primary)\n                        }\n                    }\n                    Spacer()\n                    Text(L10n.format(\"logs.events_count\", events.count))\n                        .font(.caption2.monospacedDigit())\n                        .foregroundStyle(.secondary)\n                }\n                .padding(.horizontal, 14)\n                .padding(.bottom, 8)\n",
+      "new": "                VStack(alignment: .trailing, spacing: 5) {\n                    Picker(\"\", selection: $categoryFilter) {\n                        ForEach(LogCategory.allCases) { cat in\n                            Text(cat.title).tag(cat)\n                        }\n                    }\n                    .pickerStyle(.segmented)\n                    .accessibilityIdentifier(\"pathlab.logs.filter\")\n                    Text(L10n.format(\"logs.events_count\", events.count))\n                        .font(.caption.monospacedDigit())\n                        .foregroundStyle(.secondary)\n                }\n                .padding(.horizontal, RelocTheme.pageInset)\n                .padding(.bottom, 10)\n",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/ProtocolLogsView.swift",
+      "old": "                                            .font(.system(size: 11, design: .monospaced))",
+      "new": "                                            .font(.system(.caption, design: .monospaced))",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/ProtocolLogsView.swift",
+      "old": "            .navigationBarTitleDisplayMode(.inline)\n            .searchable",
+      "new": "            .navigationBarTitleDisplayMode(.large)\n            .searchable",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/ProtocolLogsView.swift",
+      "old": "        .overlay(\n            RoundedRectangle(cornerRadius: 18, style: .continuous)\n                .strokeBorder(Color.primary.opacity(0.06), lineWidth: 0.8)\n        )",
+      "new": "        .accessibilityIdentifier(\"pathlab.logs.telemetry\")",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/ProtocolLogsView.swift",
+      "old": "        .padding(9)\n        .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 10, style: .continuous))",
+      "new": "        .padding(.vertical, 6)\n        .padding(.horizontal, 4)",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/JoystickPadView.swift",
+      "old": "    @GestureState private var dragState = DragVectorState()",
+      "new": "    @GestureState private var dragState = DragVectorState()\n    @Environment(\\.accessibilityReduceMotion) private var reduceMotion\n    @Environment(\\.accessibilityReduceTransparency) private var reduceTransparency",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/JoystickPadView.swift",
+      "old": "            Circle()\n                .fill(.regularMaterial)\n                .frame(width: outerDiameter, height: outerDiameter)",
+      "new": "            Circle()\n                .fill(reduceTransparency ? AnyShapeStyle(Color(uiColor: .secondarySystemGroupedBackground)) : AnyShapeStyle(.regularMaterial))\n                .frame(width: outerDiameter, height: outerDiameter)",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/JoystickPadView.swift",
+      "old": "                .fill(\n                    LinearGradient(\n                        colors: isCruiseLocked\n                            ? [RelocTheme.emerald, Color(red: 0.08, green: 0.62, blue: 0.42)]\n                            : [RelocTheme.accent, Color(red: 0.04, green: 0.38, blue: 0.86)],\n                        startPoint: .topLeading,\n                        endPoint: .bottomTrailing\n                    )\n                )",
+      "new": "                .fill(isCruiseLocked ? RelocTheme.emerald : RelocTheme.accent)",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/JoystickPadView.swift",
+      "old": "dragState.isDragging ? nil : .spring(response: 0.24, dampingFraction: 0.72)",
+      "new": "dragState.isDragging || reduceMotion ? nil : .spring(response: 0.24, dampingFraction: 0.82)",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/JoystickPadView.swift",
+      "old": "import SwiftUI\n",
+      "new": "import SwiftUI\nimport UIKit\n",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/WebMercatorMapView.swift",
+      "old": "        badge.layer.shadowOpacity = 0.28\n        badge.layer.shadowRadius = 5",
+      "new": "        badge.layer.shadowOpacity = 0.15\n        badge.layer.shadowRadius = 3",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/WebMercatorMapView.swift",
+      "old": "            let shouldAnimate = currentHeadingDegrees != nil",
+      "new": "            let shouldAnimate = currentHeadingDegrees != nil && !UIAccessibility.isReduceMotionEnabled",
+      "start": null,
+      "end": null
     }
   ]
 }
