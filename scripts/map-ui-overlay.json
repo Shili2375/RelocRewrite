@@ -55,21 +55,21 @@
       "start": "    private var rightControlDock: some View {",
       "end": "    private var freehandDrawingBanner: some View {",
       "old": "            .accessibilityLabel(L10n.tr(\"places.title\"))\n\n            Menu {",
-      "new": "            .accessibilityLabel(L10n.tr(\"places.title\"))\n\n            Divider().padding(.horizontal, 8)\n            Menu {"
+      "new": "            .accessibilityLabel(L10n.tr(\"places.title\"))\n\n            Rectangle()\n                .fill(Color(uiColor: .separator).opacity(0.5))\n                .frame(width: 34, height: 0.5)\n            Menu {"
     },
     {
       "path": "Reloc/UI/MapPickerView.swift",
       "start": "    private var rightControlDock: some View {",
       "end": "    private var freehandDrawingBanner: some View {",
       "old": "                Image(systemName: \"map.fill\")\n                    .font(.system(size: 16, weight: .semibold))\n                    .foregroundStyle(Color.primary)\n                    .frame(width: 42, height: 42)\n                    .contentShape(Circle())\n            }\n            .buttonStyle(.plain)\n            .tint(.primary)\n            .background(Circle().fill(.regularMaterial))\n            .overlay(Circle().strokeBorder(Color.white.opacity(0.22), lineWidth: 0.7))\n            .shadow(color: .black.opacity(0.14), radius: 8, y: 3)\n            .accessibilityLabel(L10n.tr(\"map.menu.source\"))\n\n            MapHUDIconButton(systemName: viewModel.snapshot.isRunning ? \"scope\" : \"location.fill\") {",
-      "new": "                Image(systemName: \"map\")\n                    .font(.system(size: 20, weight: .medium))\n                    .foregroundStyle(RelocTheme.accent)\n                    .frame(width: 50, height: 48)\n                    .contentShape(Rectangle())\n            }\n            .buttonStyle(.plain)\n            .tint(RelocTheme.accent)\n            .accessibilityLabel(L10n.tr(\"map.menu.source\"))\n\n            Divider().padding(.horizontal, 8)\n            MapHUDIconButton(systemName: viewModel.snapshot.isRunning ? \"scope\" : \"location.fill\", grouped: true) {"
+      "new": "                Image(systemName: \"map\")\n                    .font(.system(size: 20, weight: .medium))\n                    .foregroundStyle(RelocTheme.accent)\n                    .frame(width: 50, height: 48)\n                    .contentShape(Rectangle())\n            }\n            .buttonStyle(.plain)\n            .tint(RelocTheme.accent)\n            .accessibilityLabel(L10n.tr(\"map.menu.source\"))\n\n            Rectangle()\n                .fill(Color(uiColor: .separator).opacity(0.5))\n                .frame(width: 34, height: 0.5)\n            MapHUDIconButton(systemName: viewModel.snapshot.isRunning ? \"scope\" : \"location.fill\", grouped: true) {"
     },
     {
       "path": "Reloc/UI/MapPickerView.swift",
       "start": "    private var rightControlDock: some View {",
       "end": "    private var freehandDrawingBanner: some View {",
       "old": "            .accessibilityLabel(viewModel.snapshot.isRunning ? L10n.tr(\"map.pin.active\") : L10n.tr(\"tab.location\"))\n        }\n    }",
-      "new": "            .accessibilityLabel(viewModel.snapshot.isRunning ? L10n.tr(\"map.pin.active\") : L10n.tr(\"tab.location\"))\n        }\n        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 17, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: 17, style: .continuous).strokeBorder(Color(uiColor: .separator).opacity(0.22), lineWidth: 0.5))\n        .shadow(color: .black.opacity(0.12), radius: 10, y: 4)\n    }"
+      "new": "            .accessibilityLabel(viewModel.snapshot.isRunning ? L10n.tr(\"map.pin.active\") : L10n.tr(\"tab.location\"))\n        }\n        .frame(width: 50)\n        .fixedSize(horizontal: true, vertical: true)\n        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 17, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: 17, style: .continuous).strokeBorder(Color(uiColor: .separator).opacity(0.22), lineWidth: 0.5))\n        .shadow(color: .black.opacity(0.12), radius: 10, y: 4)\n    }"
     },
     {
       "path": "Reloc/UI/MapPickerView.swift",
@@ -147,6 +147,13 @@
       "end": "struct SettingsIconBadge: View {",
       "old": "            .shadow(color: disabled ? .clear : .black.opacity(0.15), radius: 6, y: 3)\n        }\n        .disabled(disabled)",
       "new": "        }\n        .buttonStyle(.plain)\n        .disabled(disabled)"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    var body: some View {",
+      "end": "    // MARK: - Top Search Bar & Status Row",
+      "old": "                        Spacer()\n                        rightControlDock",
+      "new": "                        Spacer(minLength: 4)\n                        rightControlDock\n                            .layoutPriority(1)"
     }
   ]
 }
