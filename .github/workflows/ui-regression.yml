@@ -1,0 +1,75 @@
+name: PathLab simulator UI regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/apply-map-ui.py'
+      - 'scripts/map-ui-overlay.json'
+      - 'scripts/prepare-ui-tests.py'
+      - 'tests/PathLabLayoutTests.swift'
+      - '.github/workflows/ui-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: overlay
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Reukix/Reloc
+          ref: 31d43fbf108f0202c2188f699c5fa0e3b0a8bd67
+          path: upstream
+          persist-credentials: false
+      - name: Prepare UI-only test source
+        run: |
+          set -euo pipefail
+          python3 overlay/scripts/apply-branding.py --source upstream --icon overlay/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          python3 overlay/scripts/apply-map-ui.py --source upstream
+          python3 overlay/scripts/prepare-ui-tests.py upstream
+          test ! -e upstream/Reloc/Resources/MFi/identity.pk8
+          test ! -e upstream/Reloc/Resources/MFi/certificate.p7b
+      - name: Choose iPhone simulator
+        run: |
+          set -euo pipefail
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import json, os
+          data = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "devices.json")))
+          items = [d for k, v in data["devices"].items() if ".iOS-" in k for d in v if d.get("isAvailable") and d["name"].startswith("iPhone")]
+          assert items, "No available iPhone simulator"
+          preferred = next((d for d in items if d["name"] in ("iPhone 16", "iPhone 17")), items[0])
+          print("DEVICE_ID=" + preferred["udid"])
+          PY
+      - name: Build and run layout tests
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+          xcrun simctl boot "$DEVICE_ID" || true
+          xcrun simctl bootstatus "$DEVICE_ID" -b
+          xcrun simctl status_bar "$DEVICE_ID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100 || true
+          xcodebuild test -project Reloc.xcodeproj -scheme PathLabUIValidation -destination "platform=iOS Simulator,id=$DEVICE_ID" -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/PathLabUI.xcresult" CODE_SIGNING_ALLOWED=NO
+      - name: Export screenshots
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/PathLabScreenshots"
+          if [ -d "$RUNNER_TEMP/PathLabUI.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/PathLabUI.xcresult" --output-path "$RUNNER_TEMP/PathLabScreenshots" || true
+          fi
+      - name: Upload simulator test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PathLab-UI-validation
+          path: |
+            ${{ runner.temp }}/PathLabUI.xcresult
+            ${{ runner.temp }}/PathLabScreenshots
+          retention-days: 3
+          if-no-files-found: warn

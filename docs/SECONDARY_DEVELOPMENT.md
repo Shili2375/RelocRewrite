@@ -21,3 +21,8 @@ Upstream source is licensed under AGPL-3.0-only; retain the upstream LICENSE, co
 - Reuses original callbacks for search, map sources, favorites, route, joystick, start and stop. Warnings and session action buttons stay visible in compact mode.
 - scripts/apply-map-ui.py plus scripts/map-ui-overlay.json apply strictly checked presentation changes only to MapPickerView.swift and RelocTheme.swift and add six language accessibility strings. The build asserts that the entire Reloc/Core tree is unchanged.
 - Run credential-free verification before authorized packaging; check dark mode, RTL, landscape, Dynamic Type, search keyboard, compact details, map-source controls, route and joystick layouts and on-device baseline regression.
+
+## Map-first layout revision
+- Compact idle details by default; mode switch inside the lower panel for pin, route and joystick modes; search focus hides inactive control panels, with a visible cancel action; active/restore controls remain available.
+- Fixed 50pt dock and bounded separators, separate landscape layout, material-backed system tab bar, and larger place copy/favorite targets. All original operations and warning banners are retained. No change to Reloc/Core.
+- Credential-free simulator UI regression workflow: actual XCUIApplication launch, dock geometry assertions, detail expansion, route/joystick switching, search cancel and screenshot attachments. Separate from signing and protected IPA packaging. Review screenshots and run real-device acceptance before release.

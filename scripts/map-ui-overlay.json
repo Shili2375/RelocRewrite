@@ -154,6 +154,181 @@
       "end": "    // MARK: - Top Search Bar & Status Row",
       "old": "                        Spacer()\n                        rightControlDock",
       "new": "                        Spacer(minLength: 4)\n                        rightControlDock\n                            .layoutPriority(1)"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "    @State private var pathLabDetailsExpanded = true",
+      "new": "    @State private var pathLabDetailsExpanded = false",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "            VStack(spacing: 10) {\n                Spacer(minLength: 0)\n\n                if !viewModel.isFreehandDrawing {\n                    HStack(alignment: .bottom) {\n                        if viewModel.isJoystickSessionActive {\n                            JoystickPadView(\n                                headingDegrees: viewModel.joystickProgress?.headingDegrees ?? 0,\n                                isMoving: viewModel.joystickProgress?.isMoving ?? false,\n                                isCruiseLocked: viewModel.joystickCruiseLocked,\n                                isWaitingForLock: viewModel.joystickProgress?.isWaitingForStartLock ?? true,\n                                onVectorChange: { mag, heading in\n                                    viewModel.updateJoystickInput(magnitude: mag, headingDegrees: heading)\n                                }\n                            )\n                        }\n                        Spacer(minLength: 4)\n                        rightControlDock\n                            .layoutPriority(1)\n                    }\n                }\n\n                Group {\n                    if viewModel.isFreehandDrawing && !viewModel.isRouteSessionActive {\n                        compactFreehandDrawingCard\n                    } else if isRouteMode {\n                        routeControlCard\n                    } else if isJoystickMode {\n                        joystickControlCard\n                    } else {\n                        fixedLocationCard\n                    }\n                }\n                .frame(maxWidth: floatingCardMaxWidth)\n            }\n            .padding(.horizontal, 12)\n            .padding(.bottom, 10)\n            .ignoresSafeArea(.keyboard, edges: .bottom)\n\n            VStack(spacing: 10) {\n                if viewModel.isFreehandDrawing && !viewModel.isRouteSessionActive {\n                    freehandDrawingBanner\n                } else {\n                    searchBar\n                    if hasSearchDropdown {\n                        searchDropdownCard\n                    } else {\n                        topStatusRow\n\n                        if let interrupted = viewModel.interruptedSession, !viewModel.snapshot.isRunning {\n                            interruptedRecoveryBanner(interrupted)\n                        }\n                    }\n                }\n            }\n            .frame(maxWidth: floatingCardMaxWidth)\n            .padding(.horizontal, 12)\n            .padding(.top, 8)\n        }\n        .ignoresSafeArea(.keyboard, edges: .bottom)\n        .toolbarBackground(.hidden, for: .tabBar)\n",
+      "new": "            if !isSearchFocused || viewModel.snapshot.isRunning || viewModel.isRestoringRealLocation || viewModel.isFreehandDrawing {\n                VStack(spacing: 0) {\n                    Spacer(minLength: 0)\n                    if verticalSizeClass == .compact {\n                        HStack(alignment: .bottom, spacing: 10) {\n                            if viewModel.isJoystickSessionActive {\n                                pathLabJoystickPad\n                            }\n                            Spacer(minLength: 4)\n                            if !viewModel.isFreehandDrawing {\n                                rightControlDock\n                            }\n                            ScrollView(.vertical, showsIndicators: false) {\n                                pathLabControlPanel\n                            }\n                            .frame(maxWidth: 360, maxHeight: 218)\n                        }\n                    } else {\n                        VStack(spacing: 8) {\n                            if !viewModel.isFreehandDrawing {\n                                HStack(alignment: .bottom, spacing: 10) {\n                                    if viewModel.isJoystickSessionActive {\n                                        pathLabJoystickPad\n                                    }\n                                    Spacer(minLength: 4)\n                                    rightControlDock\n                                }\n                            }\n                            pathLabControlPanel\n                        }\n                        .frame(maxWidth: floatingCardMaxWidth)\n                    }\n                }\n                .padding(.horizontal, 12)\n                .padding(.bottom, 8)\n                .ignoresSafeArea(.keyboard, edges: .bottom)\n            }\n\n            VStack(alignment: .leading, spacing: 7) {\n                if viewModel.isFreehandDrawing && !viewModel.isRouteSessionActive {\n                    freehandDrawingBanner\n                } else {\n                    searchBar\n                    if hasSearchDropdown {\n                        searchDropdownCard\n                    } else if !isSearchFocused {\n                        topStatusRow\n                        if let interrupted = viewModel.interruptedSession, !viewModel.snapshot.isRunning {\n                            interruptedRecoveryBanner(interrupted)\n                        }\n                    }\n                }\n            }\n            .frame(maxWidth: floatingCardMaxWidth)\n            .padding(.horizontal, 12)\n            .padding(.top, 5)\n        }\n        .ignoresSafeArea(.keyboard, edges: .bottom)\n        .toolbarBackground(.regularMaterial, for: .tabBar)\n        .toolbarBackground(.visible, for: .tabBar)\n",
+      "start": "    var body: some View {",
+      "end": "    // MARK: - Top Search Bar & Status Row"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "    // MARK: - Top Search Bar & Status Row",
+      "new": "    @ViewBuilder\n    private var pathLabControlPanel: some View {\n        if viewModel.isFreehandDrawing && !viewModel.isRouteSessionActive {\n            compactFreehandDrawingCard\n        } else if isRouteMode {\n            routeControlCard\n        } else if isJoystickMode {\n            joystickControlCard\n        } else {\n            fixedLocationCard\n        }\n    }\n\n    private var pathLabJoystickPad: some View {\n                JoystickPadView(\n                    headingDegrees: viewModel.joystickProgress?.headingDegrees ?? 0,\n                    isMoving: viewModel.joystickProgress?.isMoving ?? false,\n                    isCruiseLocked: viewModel.joystickCruiseLocked,\n                    isWaitingForLock: viewModel.joystickProgress?.isWaitingForStartLock ?? true,\n                    onVectorChange: { mag, heading in\n                        viewModel.updateJoystickInput(magnitude: mag, headingDegrees: heading)\n                    }\n                )\n    }\n\n    // MARK: - Top Search Bar & Status Row",
+      "start": null,
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "                .focused($isSearchFocused)\n                .onSubmit { performSearch() }",
+      "new": "                .focused($isSearchFocused)\n                .accessibilityIdentifier(\"pathlab.search\")\n                .onSubmit { performSearch() }",
+      "start": "    private var searchBar: some View {",
+      "end": "    private var statusPillButton: some View {"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "            .frame(width: 28, height: 44)\n        }\n        .padding(.horizontal, 14)",
+      "new": "            .frame(width: 28, height: 44)\n            if isSearchFocused {\n                Button(L10n.tr(\"common.cancel\")) {\n                    dismissSearchOverlay()\n                }\n                .font(.subheadline.weight(.semibold))\n                .foregroundStyle(RelocTheme.accent)\n                .buttonStyle(.plain)\n                .frame(minHeight: 44)\n                .accessibilityIdentifier(\"pathlab.search.cancel\")\n            }\n        }\n        .padding(.horizontal, 12)",
+      "start": "    private var searchBar: some View {",
+      "end": "    private var statusPillButton: some View {"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "        .frame(minHeight: 50)",
+      "new": "        .frame(minHeight: 48)",
+      "start": "    private var searchBar: some View {",
+      "end": "    private var statusPillButton: some View {"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "            VStack(alignment: .leading, spacing: 7) {\n                modeTogglePill\n                HStack {\n                    statusPillButton\n                    Spacer()\n                }\n            }",
+      "new": "            HStack {\n                statusPillButton\n                Spacer(minLength: 0)\n            }",
+      "start": "    private var topStatusRow: some View {",
+      "end": "    private var modeTogglePill: some View {"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "    private var modeTogglePill: some View {\n        HStack(spacing: 3) {\n            ForEach(LocationControlMode.allCases) { mode in\n                let selected = viewModel.controlMode == mode\n                Button {\n                    guard viewModel.controlMode != mode else { return }\n                    RelocTheme.hapticLight()\n                    withAnimation(.easeInOut(duration: 0.18)) {\n                        viewModel.controlMode = mode\n                    }\n                } label: {\n                    HStack(spacing: 5) {\n                        Image(systemName: mode.systemImage)\n                            .font(.system(size: 11, weight: .bold))\n                        Text(mode.title)\n                            .font(.caption.weight(.semibold))\n                            .lineLimit(1)\n                            .minimumScaleFactor(0.8)\n                    }\n                    .frame(maxWidth: .infinity)\n                    .padding(.horizontal, 8)\n                    .frame(minHeight: 36)\n                    .background(selected ? Color(uiColor: .secondarySystemGroupedBackground) : Color.clear, in: RoundedRectangle(cornerRadius: 12, style: .continuous))\n                    .foregroundStyle(selected ? RelocTheme.accent : .secondary)\n                    .contentShape(Rectangle())\n                }\n                .buttonStyle(.plain)\n            }\n        }\n        .padding(4)\n        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color(uiColor: .separator).opacity(0.20), lineWidth: 0.5))\n        .shadow(color: .black.opacity(0.08), radius: 8, y: 3)\n    }\n\n",
+      "new": "    private var modeTogglePill: some View {\n        HStack(spacing: 3) {\n            ForEach(LocationControlMode.allCases) { mode in\n                let selected = viewModel.controlMode == mode\n                Button {\n                    guard viewModel.controlMode != mode else { return }\n                    RelocTheme.hapticLight()\n                    withAnimation(pathLabReduceMotion ? nil : .easeInOut(duration: 0.18)) {\n                        viewModel.controlMode = mode\n                    }\n                } label: {\n                    HStack(spacing: 5) {\n                        Image(systemName: mode.systemImage)\n                            .font(.system(size: 12, weight: .semibold))\n                        Text(mode.title)\n                            .font(.subheadline.weight(.medium))\n                            .lineLimit(1)\n                            .minimumScaleFactor(0.72)\n                    }\n                    .frame(maxWidth: .infinity, minHeight: 38)\n                    .background(selected ? Color(uiColor: .systemBackground) : Color.clear, in: RoundedRectangle(cornerRadius: 9, style: .continuous))\n                    .foregroundStyle(selected ? RelocTheme.accent : Color.secondary)\n                    .contentShape(Rectangle())\n                }\n                .buttonStyle(.plain)\n                .accessibilityAddTraits(selected ? .isSelected : [])\n                .accessibilityIdentifier(\"pathlab.mode.\\(mode)\")\n            }\n        }\n        .padding(3)\n        .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12, style: .continuous))\n    }\n\n",
+      "start": "    private var modeTogglePill: some View {",
+      "end": null
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "            .accessibilityLabel(L10n.tr(\"places.title\"))",
+      "new": "            .accessibilityLabel(L10n.tr(\"places.title\"))\n            .accessibilityIdentifier(\"pathlab.dock.favorites\")",
+      "start": "    private var rightControlDock: some View {",
+      "end": "    private var freehandDrawingBanner: some View {"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "            .accessibilityLabel(L10n.tr(\"map.menu.source\"))",
+      "new": "            .accessibilityLabel(L10n.tr(\"map.menu.source\"))\n            .accessibilityIdentifier(\"pathlab.dock.layers\")",
+      "start": "    private var rightControlDock: some View {",
+      "end": "    private var freehandDrawingBanner: some View {"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "            .accessibilityLabel(viewModel.snapshot.isRunning ? L10n.tr(\"map.pin.active\") : L10n.tr(\"tab.location\"))",
+      "new": "            .accessibilityLabel(viewModel.snapshot.isRunning ? L10n.tr(\"map.pin.active\") : L10n.tr(\"tab.location\"))\n            .accessibilityIdentifier(\"pathlab.dock.locate\")",
+      "start": "    private var rightControlDock: some View {",
+      "end": "    private var freehandDrawingBanner: some View {"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "        .shadow(color: .black.opacity(0.12), radius: 10, y: 4)\n    }",
+      "new": "        .shadow(color: .black.opacity(0.12), radius: 10, y: 4)\n        .accessibilityElement(children: .contain)\n        .accessibilityIdentifier(\"pathlab.dock\")\n    }",
+      "start": "    private var rightControlDock: some View {",
+      "end": "    private var freehandDrawingBanner: some View {"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "        VStack(alignment: .leading, spacing: 13) {",
+      "new": "        VStack(alignment: .leading, spacing: 9) {",
+      "start": "    private var fixedLocationCard: some View {",
+      "end": "    private func distanceFromRealPill"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "                .frame(minHeight: 28)",
+      "new": "                .frame(height: 24)",
+      "start": "    private var fixedLocationCard: some View {",
+      "end": "    private func distanceFromRealPill"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "            .buttonStyle(.plain)\n            .accessibilityLabel(L10n.tr(pathLabDetailsExpanded",
+      "new": "            .buttonStyle(.plain)\n            .accessibilityIdentifier(\"pathlab.details.toggle\")\n            .accessibilityLabel(L10n.tr(pathLabDetailsExpanded",
+      "start": "    private var fixedLocationCard: some View {",
+      "end": "    private func distanceFromRealPill"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "            HStack(alignment: .center, spacing: 11) {\n                ZStack {\n                    RoundedRectangle(cornerRadius: 12, style: .continuous)\n                        .fill((viewModel.pendingLocation != nil ? RelocTheme.amber : (viewModel.snapshot.isRunning ? RelocTheme.emerald : RelocTheme.accent)).opacity(0.16))\n                        .frame(width: 42, height: 42)\n                    Image(systemName: viewModel.pendingLocation != nil ? \"mappin.and.ellipse\" : (viewModel.snapshot.isRunning ? \"location.fill\" : \"mappin.circle.fill\"))\n                        .font(.system(size: 20, weight: .semibold))\n                        .foregroundStyle(viewModel.pendingLocation != nil ? RelocTheme.amber : (viewModel.snapshot.isRunning ? RelocTheme.emerald : RelocTheme.accent))\n                }\n\n                VStack(alignment: .leading, spacing: 3) {\n                    Text(viewModel.selectedPlaceName)\n                        .font(.title3.weight(.semibold))\n                        .lineLimit(2)\n                        .minimumScaleFactor(0.85)\n                    HStack(spacing: 5) {\n                        let hasAddress = !viewModel.selectedPlaceAddress.isEmpty\n                        Text(hasAddress\n                             ? viewModel.selectedPlaceAddress\n                             : String(format: \"%.5f, %.5f\", viewModel.inspectedLocation.latitude, viewModel.inspectedLocation.longitude))\n                            .font(.caption)\n                            .foregroundStyle(.secondary)\n                            .lineLimit(1)\n                            .environment(\\.layoutDirection, hasAddress ? (L10n.isRTL ? .rightToLeft : .leftToRight) : .leftToRight)\n                        Button {\n                            let text = \"\\(viewModel.selectedPlaceName) (\\(String(format: \"%.6f, %.6f, %.1fm\", viewModel.inspectedLocation.latitude, viewModel.inspectedLocation.longitude, viewModel.inspectedLocation.altitude)))\"\n                            UIPasteboard.general.string = text\n                            RelocTheme.hapticLight()\n                            copiedAddressToast = true\n                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) { copiedAddressToast = false }\n                        } label: {\n                            Image(systemName: copiedAddressToast ? \"checkmark.circle.fill\" : \"doc.on.doc\")\n                                .font(.caption)\n                                .foregroundStyle(copiedAddressToast ? RelocTheme.emerald : RelocTheme.accent)\n                        }\n                    }\n                    if pathLabDetailsExpanded {\n                        HStack(spacing: 6) {\n                            Button {\n                                RelocTheme.hapticLight()\n                                activeSheet = .manualCoordinate\n                            } label: {\n                                HStack(spacing: 3) {\n                                    if viewModel.isResolvingAltitude {\n                                        ProgressView().controlSize(.mini)\n                                        Text(L10n.tr(\"map.altitude.resolving\"))\n                                    } else {\n                                        Group {\n                                            if #available(iOS 16.1, *) {\n                                                Image(systemName: \"mountain.2.fill\")\n                                            } else {\n                                                Image(systemName: \"arrow.up.and.down\")\n                                            }\n                                        }\n                                        .font(.system(size: 9, weight: .semibold))\n                                        Text(L10n.format(\"map.altitude.value\", viewModel.inspectedLocation.altitude))\n                                            .monospacedDigit()\n                                    }\n                                }\n                                .font(.caption2.weight(.semibold))\n                                .lineLimit(1)\n                                .fixedSize(horizontal: true, vertical: false)\n                                .foregroundStyle(RelocTheme.accent)\n                                .padding(.horizontal, 7)\n                                .padding(.vertical, 2.5)\n                                .background(RelocTheme.accent.opacity(0.12), in: Capsule())\n                            }\n                            .buttonStyle(.plain)\n\n                            Text(String(format: \"%.5f, %.5f\", viewModel.inspectedLocation.latitude, viewModel.inspectedLocation.longitude))\n                                .font(.caption2.monospacedDigit())\n                                .foregroundStyle(.secondary)\n                                .lineLimit(1)\n                                .minimumScaleFactor(0.8)\n                                .environment(\\.layoutDirection, .leftToRight)\n\n                            if let distMeters = viewModel.distanceFromRealLocationMeters {\n                                distanceFromRealPill(distMeters)\n                            }\n                        }\n                    }\n                }\n\n                Spacer()\n\n                Button {\n                    RelocTheme.hapticLight()\n                    viewModel.toggleFavoriteForInspected()\n                } label: {\n                    Image(systemName: viewModel.isCurrentInspectedFavorite ? \"heart.fill\" : \"heart\")\n                        .font(.subheadline.weight(.semibold))\n                        .foregroundStyle(viewModel.isCurrentInspectedFavorite ? .pink : .secondary)\n                        .frame(width: 34, height: 34)\n                        .background(Color.secondary.opacity(0.12), in: Circle())\n                }\n\n                if viewModel.pendingLocation != nil {\n                    Button {\n                        viewModel.clearPendingSelection()\n                    } label: {\n                        Image(systemName: \"xmark\")\n                            .font(.caption.weight(.bold))\n                            .foregroundStyle(.secondary)\n                            .frame(width: 34, height: 34)\n                            .background(Color.secondary.opacity(0.12), in: Circle())\n                    }\n                }\n            }\n\n",
+      "new": "            if !viewModel.snapshot.isRunning {\n                modeTogglePill\n            }\n\n            HStack(alignment: .center, spacing: 7) {\n                VStack(alignment: .leading, spacing: 4) {\n                    Text(viewModel.selectedPlaceName)\n                        .font(.title3.weight(.semibold))\n                        .lineLimit(2)\n                        .minimumScaleFactor(0.82)\n                        .accessibilityIdentifier(\"pathlab.place.title\")\n                    Text(viewModel.selectedPlaceAddress.isEmpty\n                         ? String(format: \"%.5f, %.5f\", viewModel.inspectedLocation.latitude, viewModel.inspectedLocation.longitude)\n                         : viewModel.selectedPlaceAddress)\n                        .font(.caption)\n                        .foregroundStyle(.secondary)\n                        .lineLimit(1)\n                }\n                .frame(maxWidth: .infinity, alignment: .leading)\n                .layoutPriority(1)\n\n                Button {\n                    let text = \"\\(viewModel.selectedPlaceName) (\\(String(format: \"%.6f, %.6f, %.1fm\", viewModel.inspectedLocation.latitude, viewModel.inspectedLocation.longitude, viewModel.inspectedLocation.altitude)))\"\n                    UIPasteboard.general.string = text\n                    RelocTheme.hapticLight()\n                    copiedAddressToast = true\n                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) { copiedAddressToast = false }\n                } label: {\n                    Image(systemName: copiedAddressToast ? \"checkmark.circle.fill\" : \"doc.on.doc\")\n                        .font(.subheadline.weight(.medium))\n                        .foregroundStyle(copiedAddressToast ? RelocTheme.emerald : RelocTheme.accent)\n                        .frame(width: 44, height: 44)\n                        .background(Color(uiColor: .tertiarySystemFill), in: Circle())\n                }\n                .buttonStyle(.plain)\n                .accessibilityLabel(L10n.tr(\"pathlab.copy.place\"))\n\n                Button {\n                    RelocTheme.hapticLight()\n                    viewModel.toggleFavoriteForInspected()\n                } label: {\n                    Image(systemName: viewModel.isCurrentInspectedFavorite ? \"heart.fill\" : \"heart\")\n                        .font(.subheadline.weight(.semibold))\n                        .foregroundStyle(viewModel.isCurrentInspectedFavorite ? .pink : .secondary)\n                        .frame(width: 44, height: 44)\n                        .background(Color(uiColor: .tertiarySystemFill), in: Circle())\n                }\n\n                if viewModel.pendingLocation != nil {\n                    Button {\n                        viewModel.clearPendingSelection()\n                    } label: {\n                        Image(systemName: \"xmark\")\n                            .font(.caption.weight(.bold))\n                            .foregroundStyle(.secondary)\n                            .frame(width: 44, height: 44)\n                            .background(Color(uiColor: .tertiarySystemFill), in: Circle())\n                    }\n                }\n            }\n\n            if pathLabDetailsExpanded {\n                Divider()\n                HStack(spacing: 6) {\n                    Button {\n                        RelocTheme.hapticLight()\n                        activeSheet = .manualCoordinate\n                    } label: {\n                        HStack(spacing: 3) {\n                            if viewModel.isResolvingAltitude {\n                                ProgressView().controlSize(.mini)\n                                Text(L10n.tr(\"map.altitude.resolving\"))\n                            } else {\n                                Group {\n                                    if #available(iOS 16.1, *) {\n                                        Image(systemName: \"mountain.2.fill\")\n                                    } else {\n                                        Image(systemName: \"arrow.up.and.down\")\n                                    }\n                                }\n                                .font(.system(size: 9, weight: .semibold))\n                                Text(L10n.format(\"map.altitude.value\", viewModel.inspectedLocation.altitude))\n                                    .monospacedDigit()\n                            }\n                        }\n                        .font(.caption2.weight(.semibold))\n                        .lineLimit(1)\n                        .fixedSize(horizontal: true, vertical: false)\n                        .foregroundStyle(RelocTheme.accent)\n                        .padding(.horizontal, 7)\n                        .padding(.vertical, 2.5)\n                        .background(RelocTheme.accent.opacity(0.12), in: Capsule())\n                    }\n                    .buttonStyle(.plain)\n\n                    Text(String(format: \"%.5f, %.5f\", viewModel.inspectedLocation.latitude, viewModel.inspectedLocation.longitude))\n                        .font(.caption2.monospacedDigit())\n                        .foregroundStyle(.secondary)\n                        .lineLimit(1)\n                        .minimumScaleFactor(0.8)\n                        .environment(\\.layoutDirection, .leftToRight)\n\n                    if let distMeters = viewModel.distanceFromRealLocationMeters {\n                        distanceFromRealPill(distMeters)\n                    }\n                }\n                .accessibilityIdentifier(\"pathlab.details.content\")\n            }\n\n",
+      "start": "    private var fixedLocationCard: some View {",
+      "end": "    private func distanceFromRealPill"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "        .relocGlassCard(cornerRadius: 28, padding: 16)",
+      "new": "        .relocGlassCard(cornerRadius: 25, padding: 12)\n        .accessibilityElement(children: .contain)\n        .accessibilityIdentifier(\"pathlab.place.panel\")",
+      "start": "    private var fixedLocationCard: some View {",
+      "end": "    private func distanceFromRealPill"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "            RoundedRectangle(cornerRadius: 28, style: .continuous)\n                .fill(Color.clear)\n                .contentShape(RoundedRectangle(cornerRadius: 28, style: .continuous))",
+      "new": "            RoundedRectangle(cornerRadius: 25, style: .continuous)\n                .fill(Color.clear)\n                .contentShape(RoundedRectangle(cornerRadius: 25, style: .continuous))",
+      "start": "    private var fixedLocationCard: some View {",
+      "end": "    private func distanceFromRealPill"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "            sheetGrabber\n\n            HStack(alignment: .center, spacing: 10) {",
+      "new": "            if !viewModel.snapshot.isRunning {\n                modeTogglePill\n            } else {\n                sheetGrabber\n            }\n\n            HStack(alignment: .center, spacing: 10) {",
+      "start": "    private var joystickControlCard: some View {",
+      "end": "    private var joystickHeaderTitle"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "            sheetGrabber\n\n            // Header: Route title, stats & quick edit buttons",
+      "new": "            if !viewModel.snapshot.isRunning {\n                modeTogglePill\n            } else {\n                sheetGrabber\n            }\n\n            // Header: Route title, stats & quick edit buttons",
+      "start": "    private var routeControlCard: some View {",
+      "end": "    private func routeMiniIconButton"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "        .relocGlassCard(cornerRadius: 24, padding: 14)",
+      "new": "        .relocGlassCard(cornerRadius: 25, padding: 12)",
+      "start": "    private var joystickControlCard: some View {",
+      "end": "    private var joystickHeaderTitle"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "        .relocGlassCard(cornerRadius: 25, padding: 12)",
+      "new": "        .relocGlassCard(cornerRadius: 25, padding: 12)\n        .accessibilityIdentifier(\"pathlab.joystick.panel\")",
+      "start": "    private var joystickControlCard: some View {",
+      "end": "    private var joystickHeaderTitle"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "old": "    private var searchDropdownCard: some View {\n        Group {\n            if !searchResults.isEmpty {\n                ViewThatFits(in: .vertical) {\n                    searchResultsContent\n                    ScrollView {\n                        searchResultsContent\n                    }\n                }\n                .frame(maxHeight: 240)\n            } else if !searchCompleter.suggestions.isEmpty {\n                ViewThatFits(in: .vertical) {\n                    searchCompletionsContent\n                    ScrollView {\n                        searchCompletionsContent\n                    }\n                }\n                .frame(maxHeight: 240)\n            } else if let message = searchStatusMessage {\n                HStack(spacing: 8) {\n                    Image(systemName: \"magnifyingglass\")\n                        .font(.caption.weight(.semibold))\n                        .foregroundStyle(Color(uiColor: .secondaryLabel))\n                    Text(message)\n                        .font(.caption)\n                        .foregroundStyle(Color(uiColor: .secondaryLabel))\n                    Spacer()\n                }\n                .padding(.horizontal, 14)\n                .padding(.vertical, 11)\n            }\n        }\n        .background {\n            RoundedRectangle(cornerRadius: 18, style: .continuous)\n                .fill(.regularMaterial)\n                .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))\n                .onTapGesture {}\n        }\n        .overlay(\n            RoundedRectangle(cornerRadius: 18, style: .continuous)\n                .strokeBorder(Color.white.opacity(0.24), lineWidth: 0.7)\n                .allowsHitTesting(false)\n        )\n        .shadow(color: .black.opacity(0.14), radius: 12, y: 6)\n    }\n\n",
+      "new": "    private var searchDropdownCard: some View {\n        Group {\n            if !searchResults.isEmpty {\n                ViewThatFits(in: .vertical) {\n                    searchResultsContent\n                    ScrollView {\n                        searchResultsContent\n                    }\n                }\n                .frame(maxHeight: verticalSizeClass == .compact ? 120 : 240)\n            } else if !searchCompleter.suggestions.isEmpty {\n                ViewThatFits(in: .vertical) {\n                    searchCompletionsContent\n                    ScrollView {\n                        searchCompletionsContent\n                    }\n                }\n                .frame(maxHeight: verticalSizeClass == .compact ? 120 : 240)\n            } else if let message = searchStatusMessage {\n                HStack(spacing: 8) {\n                    Image(systemName: \"magnifyingglass\")\n                        .font(.caption.weight(.semibold))\n                        .foregroundStyle(Color(uiColor: .secondaryLabel))\n                    Text(message)\n                        .font(.caption)\n                        .foregroundStyle(Color(uiColor: .secondaryLabel))\n                    Spacer()\n                }\n                .padding(.horizontal, 14)\n                .padding(.vertical, 11)\n            }\n        }\n        .background {\n            RoundedRectangle(cornerRadius: 18, style: .continuous)\n                .fill(.regularMaterial)\n                .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))\n                .onTapGesture {}\n        }\n        .overlay(\n            RoundedRectangle(cornerRadius: 18, style: .continuous)\n                .strokeBorder(Color.white.opacity(0.24), lineWidth: 0.7)\n                .allowsHitTesting(false)\n        )\n        .shadow(color: .black.opacity(0.14), radius: 12, y: 6)\n    }\n\n",
+      "start": "    private var searchDropdownCard: some View {",
+      "end": "    private func interruptedRecoveryBanner"
+    },
+    {
+      "path": "Reloc/UI/RelocTheme.swift",
+      "old": ".background(.regularMaterial, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))",
+      "new": ".background(.thickMaterial, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))",
+      "start": "struct RelocGlassCard: ViewModifier",
+      "end": "extension View {"
+    },
+    {
+      "path": "Reloc/UI/RelocTheme.swift",
+      "old": "            .frame(minHeight: 48)",
+      "new": "            .frame(minHeight: 46)",
+      "start": "struct RelocPrimaryButton: View {",
+      "end": "struct SettingsIconBadge: View {"
     }
   ]
 }

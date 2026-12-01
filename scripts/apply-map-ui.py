@@ -14,6 +14,7 @@ TRANSLATIONS = {
     "ar": ["إظهار تفاصيل المكان", "إخفاء تفاصيل المكان", "موسّع", "مطوي"],
 }
 KEYS = ["expand", "collapse", "expanded", "collapsed"]
+COPY_LABELS = {"en": "Copy place coordinates", "zh-Hans": "复制地点坐标", "zh-Hant": "複製地點座標", "ja": "場所の座標をコピー", "ko": "장소 좌표 복사", "ar": "نسخ إحداثيات المكان"}
 ALLOWED_UI = {"Reloc/UI/MapPickerView.swift", "Reloc/UI/RelocTheme.swift"}
 
 def main():
@@ -53,6 +54,7 @@ def main():
         content += "\n/* PathLab place details accessibility */\n"
         for key, value in zip(KEYS, translations):
             content += f'"pathlab.panel.{key}" = "{value}";\n'
+        content += f'"pathlab.copy.place" = "{COPY_LABELS[lang]}";\n'
         path.write_text(content, encoding="utf-8")
     subprocess.run(git + ["diff", "--exit-code", "HEAD", "--", "Reloc/Core"], check=True)
     changed = set(subprocess.check_output(git + ["diff", "--name-only", "HEAD", "--", "Reloc/UI"], text=True).splitlines())
