@@ -23,9 +23,10 @@ jobs:
           ref: 31d43fbf108f0202c2188f699c5fa0e3b0a8bd67
           persist-credentials: false
           path: upstream
-      - name: Apply PathLab display branding
+      - name: Apply PathLab display branding and map UI
         run: |
           python3 overlay/scripts/apply-branding.py --source upstream --icon overlay/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          python3 overlay/scripts/apply-map-ui.py --source upstream
       - name: Prepare project generator
         run: command -v xcodegen >/dev/null || brew install xcodegen
       - name: Prepare protected artifact output for public repositories

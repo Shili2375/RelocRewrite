@@ -14,3 +14,10 @@ Upstream source is licensed under AGPL-3.0-only; retain the upstream LICENSE, co
 - Authorized PathLab build (protected output): existing manually dispatched build with the same protected output handling; existing credential setup is not modified.
 - Device acceptance: compare authorized test-device behavior with the upstream baseline; test start/stop/recovery, foreground/background transitions, route/joystick functions, import/export, and permissions. Compilation alone is not evidence of runtime functionality.
 - Publish under the new maintainer's identity, not upstream's. Rebranding is not a promise of anonymity and does not remove attribution obligations.
+
+## Map UI refresh (2026-12-01)
+- Inspired by native iOS map interfaces, not an official Apple app or a copy of Apple's proprietary assets.
+- Rounded floating search and system blue controls; grouped map tools; compact mode selector; larger place heading, adjustable place details with a grabber and drag gesture; native materials with subtle borders.
+- Reuses original callbacks for search, map sources, favorites, route, joystick, start and stop. Warnings and session action buttons stay visible in compact mode.
+- scripts/apply-map-ui.py plus scripts/map-ui-overlay.json apply strictly checked presentation changes only to MapPickerView.swift and RelocTheme.swift and add six language accessibility strings. The build asserts that the entire Reloc/Core tree is unchanged.
+- Run credential-free verification before authorized packaging; check dark mode, RTL, landscape, Dynamic Type, search keyboard, compact details, map-source controls, route and joystick layouts and on-device baseline regression.

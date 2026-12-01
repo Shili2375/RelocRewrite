@@ -1,0 +1,152 @@
+{
+  "upstream": "31d43fbf108f0202c2188f699c5fa0e3b0a8bd67",
+  "operations": [
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": null,
+      "end": null,
+      "old": "    @State private var copiedAddressToast = false",
+      "new": "    @State private var copiedAddressToast = false\n    @State private var pathLabDetailsExpanded = true\n    @Environment(\\.accessibilityReduceMotion) private var pathLabReduceMotion"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var searchBar: some View {",
+      "end": "    private var statusPillButton: some View {",
+      "old": ".foregroundStyle(RelocTheme.accent)\n                    .frame(width: 24, height: 44)",
+      "new": ".foregroundStyle(Color(uiColor: .secondaryLabel))\n                    .frame(width: 28, height: 48)"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var searchBar: some View {",
+      "end": "    private var statusPillButton: some View {",
+      "old": "                .font(.subheadline)\n                .textInputAutocapitalization(.never)",
+      "new": "                .font(.body)\n                .textInputAutocapitalization(.never)"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var searchBar: some View {",
+      "end": "    private var statusPillButton: some View {",
+      "old": "        .padding(.horizontal, 14)\n        .frame(minHeight: 44)\n        .background {\n            Capsule()\n                .fill(.regularMaterial)\n                .contentShape(Capsule())\n                .onTapGesture {\n                    isSearchFocused = true\n                }\n        }\n        .overlay(\n            Capsule()\n                .strokeBorder(Color.white.opacity(0.28), lineWidth: 0.7)\n                .allowsHitTesting(false)\n        )\n        .shadow(color: .black.opacity(0.12), radius: 10, y: 4)",
+      "new": "        .padding(.horizontal, 14)\n        .frame(minHeight: 50)\n        .background {\n            RoundedRectangle(cornerRadius: 19, style: .continuous)\n                .fill(.regularMaterial)\n                .contentShape(RoundedRectangle(cornerRadius: 19, style: .continuous))\n                .onTapGesture {\n                    isSearchFocused = true\n                }\n        }\n        .overlay(\n            RoundedRectangle(cornerRadius: 19, style: .continuous)\n                .strokeBorder(Color(uiColor: .separator).opacity(0.22), lineWidth: 0.5)\n                .allowsHitTesting(false)\n        )\n        .shadow(color: .black.opacity(0.10), radius: 10, y: 4)"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var modeTogglePill: some View {",
+      "end": "    private var rightControlDock: some View {",
+      "old": ".padding(.vertical, 6.5)\n                    .background(selected ? RelocTheme.accent : Color.clear, in: Capsule())\n                    .foregroundStyle(selected ? .white : .primary)\n                    .contentShape(Capsule())",
+      "new": ".frame(minHeight: 36)\n                    .background(selected ? Color(uiColor: .secondarySystemGroupedBackground) : Color.clear, in: RoundedRectangle(cornerRadius: 12, style: .continuous))\n                    .foregroundStyle(selected ? RelocTheme.accent : .secondary)\n                    .contentShape(Rectangle())"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var modeTogglePill: some View {",
+      "end": "    private var rightControlDock: some View {",
+      "old": "        .padding(3)\n        .background(.regularMaterial, in: Capsule())\n        .overlay(Capsule().strokeBorder(Color.white.opacity(0.24), lineWidth: 0.7))\n        .shadow(color: .black.opacity(0.10), radius: 8, y: 3)",
+      "new": "        .padding(4)\n        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color(uiColor: .separator).opacity(0.20), lineWidth: 0.5))\n        .shadow(color: .black.opacity(0.08), radius: 8, y: 3)"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var rightControlDock: some View {",
+      "end": "    private var freehandDrawingBanner: some View {",
+      "old": "        VStack(spacing: 10) {\n            MapHUDIconButton(systemName: \"bookmark.fill\") {",
+      "new": "        VStack(spacing: 0) {\n            MapHUDIconButton(systemName: \"bookmark\", grouped: true) {"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var rightControlDock: some View {",
+      "end": "    private var freehandDrawingBanner: some View {",
+      "old": "            .accessibilityLabel(L10n.tr(\"places.title\"))\n\n            Menu {",
+      "new": "            .accessibilityLabel(L10n.tr(\"places.title\"))\n\n            Divider().padding(.horizontal, 8)\n            Menu {"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var rightControlDock: some View {",
+      "end": "    private var freehandDrawingBanner: some View {",
+      "old": "                Image(systemName: \"map.fill\")\n                    .font(.system(size: 16, weight: .semibold))\n                    .foregroundStyle(Color.primary)\n                    .frame(width: 42, height: 42)\n                    .contentShape(Circle())\n            }\n            .buttonStyle(.plain)\n            .tint(.primary)\n            .background(Circle().fill(.regularMaterial))\n            .overlay(Circle().strokeBorder(Color.white.opacity(0.22), lineWidth: 0.7))\n            .shadow(color: .black.opacity(0.14), radius: 8, y: 3)\n            .accessibilityLabel(L10n.tr(\"map.menu.source\"))\n\n            MapHUDIconButton(systemName: viewModel.snapshot.isRunning ? \"scope\" : \"location.fill\") {",
+      "new": "                Image(systemName: \"map\")\n                    .font(.system(size: 20, weight: .medium))\n                    .foregroundStyle(RelocTheme.accent)\n                    .frame(width: 50, height: 48)\n                    .contentShape(Rectangle())\n            }\n            .buttonStyle(.plain)\n            .tint(RelocTheme.accent)\n            .accessibilityLabel(L10n.tr(\"map.menu.source\"))\n\n            Divider().padding(.horizontal, 8)\n            MapHUDIconButton(systemName: viewModel.snapshot.isRunning ? \"scope\" : \"location.fill\", grouped: true) {"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var rightControlDock: some View {",
+      "end": "    private var freehandDrawingBanner: some View {",
+      "old": "            .accessibilityLabel(viewModel.snapshot.isRunning ? L10n.tr(\"map.pin.active\") : L10n.tr(\"tab.location\"))\n        }\n    }",
+      "new": "            .accessibilityLabel(viewModel.snapshot.isRunning ? L10n.tr(\"map.pin.active\") : L10n.tr(\"tab.location\"))\n        }\n        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 17, style: .continuous))\n        .overlay(RoundedRectangle(cornerRadius: 17, style: .continuous).strokeBorder(Color(uiColor: .separator).opacity(0.22), lineWidth: 0.5))\n        .shadow(color: .black.opacity(0.12), radius: 10, y: 4)\n    }"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var fixedLocationCard: some View {",
+      "end": "    private func distanceFromRealPill",
+      "old": "        VStack(alignment: .leading, spacing: 12) {\n            sheetGrabber",
+      "new": "        VStack(alignment: .leading, spacing: 13) {\n            Button {\n                RelocTheme.hapticLight()\n                withAnimation(pathLabReduceMotion ? nil : .easeInOut(duration: 0.20)) {\n                    pathLabDetailsExpanded.toggle()\n                }\n            } label: {\n                ZStack(alignment: .trailing) {\n                    sheetGrabber\n                    Image(systemName: pathLabDetailsExpanded ? \"chevron.down\" : \"chevron.up\")\n                        .font(.system(size: 12, weight: .semibold))\n                        .foregroundStyle(.secondary)\n                }\n                .frame(minHeight: 28)\n                .contentShape(Rectangle())\n            }\n            .buttonStyle(.plain)\n            .accessibilityLabel(L10n.tr(pathLabDetailsExpanded ? \"pathlab.panel.collapse\" : \"pathlab.panel.expand\"))\n            .accessibilityValue(L10n.tr(pathLabDetailsExpanded ? \"pathlab.panel.expanded\" : \"pathlab.panel.collapsed\"))\n            .simultaneousGesture(DragGesture(minimumDistance: 18).onEnded { value in\n                guard abs(value.translation.height) > abs(value.translation.width) else { return }\n                withAnimation(pathLabReduceMotion ? nil : .easeInOut(duration: 0.20)) {\n                    pathLabDetailsExpanded = value.translation.height < 0\n                }\n            })"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var fixedLocationCard: some View {",
+      "end": "    private func distanceFromRealPill",
+      "old": "                    Text(viewModel.selectedPlaceName)\n                        .font(.headline)\n                        .lineLimit(1)",
+      "new": "                    Text(viewModel.selectedPlaceName)\n                        .font(.title3.weight(.semibold))\n                        .lineLimit(2)\n                        .minimumScaleFactor(0.85)"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var fixedLocationCard: some View {",
+      "end": "    private func distanceFromRealPill",
+      "old": "                    HStack(spacing: 6) {\n                        Button {\n                            RelocTheme.hapticLight()\n                            activeSheet = .manualCoordinate\n                        } label: {\n                            HStack(spacing: 3) {\n                                if viewModel.isResolvingAltitude {\n                                    ProgressView().controlSize(.mini)\n                                    Text(L10n.tr(\"map.altitude.resolving\"))\n                                } else {\n                                    Group {\n                                        if #available(iOS 16.1, *) {\n                                            Image(systemName: \"mountain.2.fill\")\n                                        } else {\n                                            Image(systemName: \"arrow.up.and.down\")\n                                        }\n                                    }\n                                    .font(.system(size: 9, weight: .semibold))\n                                    Text(L10n.format(\"map.altitude.value\", viewModel.inspectedLocation.altitude))\n                                        .monospacedDigit()\n                                }\n                            }\n                            .font(.caption2.weight(.semibold))\n                            .lineLimit(1)\n                            .fixedSize(horizontal: true, vertical: false)\n                            .foregroundStyle(RelocTheme.accent)\n                            .padding(.horizontal, 7)\n                            .padding(.vertical, 2.5)\n                            .background(RelocTheme.accent.opacity(0.12), in: Capsule())\n                        }\n                        .buttonStyle(.plain)\n\n                        Text(String(format: \"%.5f, %.5f\", viewModel.inspectedLocation.latitude, viewModel.inspectedLocation.longitude))\n                            .font(.caption2.monospacedDigit())\n                            .foregroundStyle(.secondary)\n                            .lineLimit(1)\n                            .minimumScaleFactor(0.8)\n                            .environment(\\.layoutDirection, .leftToRight)\n\n                        if let distMeters = viewModel.distanceFromRealLocationMeters {\n                            distanceFromRealPill(distMeters)\n                        }\n                    }",
+      "new": "                    if pathLabDetailsExpanded {\n                        HStack(spacing: 6) {\n                            Button {\n                                RelocTheme.hapticLight()\n                                activeSheet = .manualCoordinate\n                            } label: {\n                                HStack(spacing: 3) {\n                                    if viewModel.isResolvingAltitude {\n                                        ProgressView().controlSize(.mini)\n                                        Text(L10n.tr(\"map.altitude.resolving\"))\n                                    } else {\n                                        Group {\n                                            if #available(iOS 16.1, *) {\n                                                Image(systemName: \"mountain.2.fill\")\n                                            } else {\n                                                Image(systemName: \"arrow.up.and.down\")\n                                            }\n                                        }\n                                        .font(.system(size: 9, weight: .semibold))\n                                        Text(L10n.format(\"map.altitude.value\", viewModel.inspectedLocation.altitude))\n                                            .monospacedDigit()\n                                    }\n                                }\n                                .font(.caption2.weight(.semibold))\n                                .lineLimit(1)\n                                .fixedSize(horizontal: true, vertical: false)\n                                .foregroundStyle(RelocTheme.accent)\n                                .padding(.horizontal, 7)\n                                .padding(.vertical, 2.5)\n                                .background(RelocTheme.accent.opacity(0.12), in: Capsule())\n                            }\n                            .buttonStyle(.plain)\n\n                            Text(String(format: \"%.5f, %.5f\", viewModel.inspectedLocation.latitude, viewModel.inspectedLocation.longitude))\n                                .font(.caption2.monospacedDigit())\n                                .foregroundStyle(.secondary)\n                                .lineLimit(1)\n                                .minimumScaleFactor(0.8)\n                                .environment(\\.layoutDirection, .leftToRight)\n\n                            if let distMeters = viewModel.distanceFromRealLocationMeters {\n                                distanceFromRealPill(distMeters)\n                            }\n                        }\n                    }"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var fixedLocationCard: some View {",
+      "end": "    private func distanceFromRealPill",
+      "old": "        .relocGlassCard(cornerRadius: 24, padding: 15)",
+      "new": "        .relocGlassCard(cornerRadius: 28, padding: 16)"
+    },
+    {
+      "path": "Reloc/UI/MapPickerView.swift",
+      "start": "    private var fixedLocationCard: some View {",
+      "end": "    private func distanceFromRealPill",
+      "old": "            RoundedRectangle(cornerRadius: 24, style: .continuous)\n                .fill(Color.clear)\n                .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))",
+      "new": "            RoundedRectangle(cornerRadius: 28, style: .continuous)\n                .fill(Color.clear)\n                .contentShape(RoundedRectangle(cornerRadius: 28, style: .continuous))"
+    },
+    {
+      "path": "Reloc/UI/RelocTheme.swift",
+      "start": null,
+      "end": null,
+      "old": "    static let accent = Color(red: 0.17, green: 0.45, blue: 0.96)\n    static let accentDeep = Color(red: 0.11, green: 0.32, blue: 0.84)",
+      "new": "    static let accent = Color(uiColor: .systemBlue)\n    static let accentDeep = Color(uiColor: .systemBlue)"
+    },
+    {
+      "path": "Reloc/UI/RelocTheme.swift",
+      "start": null,
+      "end": null,
+      "old": "                    .strokeBorder(\n                        LinearGradient(\n                            colors: [Color.white.opacity(0.32), Color.white.opacity(0.06)],\n                            startPoint: .top,\n                            endPoint: .bottom\n                        ),\n                        lineWidth: 0.8\n                    )\n            )\n            .shadow(color: .black.opacity(0.16), radius: 18, y: 8)",
+      "new": "                    .strokeBorder(Color(uiColor: .separator).opacity(0.22), lineWidth: 0.5)\n            )\n            .shadow(color: .black.opacity(0.12), radius: 14, y: 5)"
+    },
+    {
+      "path": "Reloc/UI/RelocTheme.swift",
+      "start": null,
+      "end": null,
+      "old": "    var activeColor: Color = RelocTheme.accent\n    let action: () -> Void",
+      "new": "    var activeColor: Color = RelocTheme.accent\n    var grouped: Bool = false\n    let action: () -> Void"
+    },
+    {
+      "path": "Reloc/UI/RelocTheme.swift",
+      "start": "struct MapHUDIconButton: View {",
+      "end": "struct RelocPrimaryButton: View {",
+      "old": "                .font(.system(size: 16, weight: .semibold))\n                .foregroundStyle(isActive ? .white : .primary)\n                .frame(width: 42, height: 42)\n                .background(\n                    Group {\n                        if isActive {\n                            Circle().fill(activeColor)\n                        } else {\n                            Circle().fill(.regularMaterial)\n                        }\n                    }\n                )\n                .overlay(\n                    Circle()\n                        .strokeBorder(Color.white.opacity(isActive ? 0.25 : 0.22), lineWidth: 0.7)\n                )\n                .shadow(color: .black.opacity(0.14), radius: 8, y: 3)\n        }\n    }\n}",
+      "new": "                .font(.system(size: grouped ? 20 : 16, weight: grouped ? .medium : .semibold))\n                .foregroundStyle(isActive ? Color.white : (grouped ? RelocTheme.accent : Color.primary))\n                .frame(width: grouped ? 50 : 44, height: grouped ? 48 : 44)\n                .background {\n                    if isActive {\n                        Circle().fill(activeColor)\n                    } else if !grouped {\n                        Circle().fill(.regularMaterial)\n                    }\n                }\n                .overlay {\n                    if !grouped {\n                        Circle().strokeBorder(Color(uiColor: .separator).opacity(0.22), lineWidth: 0.5)\n                    }\n                }\n                .contentShape(Rectangle())\n                .shadow(color: grouped ? .clear : .black.opacity(0.10), radius: 8, y: 3)\n        }\n        .buttonStyle(.plain)\n    }\n}"
+    },
+    {
+      "path": "Reloc/UI/RelocTheme.swift",
+      "start": "struct RelocPrimaryButton: View {",
+      "end": "struct SettingsIconBadge: View {",
+      "old": "            .padding(.horizontal, 8)\n            .padding(.vertical, 12)\n            .background(\n                RoundedRectangle(cornerRadius: 14, style: .continuous)",
+      "new": "            .padding(.horizontal, 10)\n            .frame(minHeight: 48)\n            .background(\n                RoundedRectangle(cornerRadius: 16, style: .continuous)"
+    },
+    {
+      "path": "Reloc/UI/RelocTheme.swift",
+      "start": "struct RelocPrimaryButton: View {",
+      "end": "struct SettingsIconBadge: View {",
+      "old": "            .shadow(color: disabled ? .clear : .black.opacity(0.15), radius: 6, y: 3)\n        }\n        .disabled(disabled)",
+      "new": "        }\n        .buttonStyle(.plain)\n        .disabled(disabled)"
+    }
+  ]
+}

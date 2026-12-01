@@ -1,9 +1,11 @@
-name: Verify PathLab branding and upstream source
+name: Verify PathLab map UI and upstream source
 on:
   push:
     branches: [main]
     paths:
       - 'scripts/apply-branding.py'
+      - 'scripts/apply-map-ui.py'
+      - 'scripts/map-ui-overlay.json'
       - '.github/workflows/verify-branding.yml'
       - 'App/Assets.xcassets/AppIcon.appiconset/AppIcon.png'
   workflow_dispatch:
@@ -26,10 +28,11 @@ jobs:
           ref: 31d43fbf108f0202c2188f699c5fa0e3b0a8bd67
           path: upstream
           persist-credentials: false
-      - name: Apply branding and check untouched core
+      - name: Apply branding and map UI; check untouched core
         run: |
           set -euo pipefail
           python3 overlay/scripts/apply-branding.py --source upstream --icon overlay/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          python3 overlay/scripts/apply-map-ui.py --source upstream
           test ! -e upstream/Reloc/Resources/MFi/identity.pk8
           test ! -e upstream/Reloc/Resources/MFi/certificate.p7b
       - name: Build without credentials for compile verification
@@ -46,4 +49,4 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$app/Info.plist")" = PathLab
           test -s "$app/Assets.car"
           test -f "$app/Reloc"
-          echo "PathLab branding compiled; no credential-bearing artifact published."
+          echo "PathLab map UI compiled; no credential-bearing artifact published."
