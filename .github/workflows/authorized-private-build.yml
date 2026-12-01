@@ -1,4 +1,4 @@
-name: Authorized private Reloc build
+name: Authorized Reloc build (protected output)
 
 on:
   workflow_dispatch:
@@ -8,7 +8,6 @@ permissions:
 
 jobs:
   authorized-build:
-    if: ${{ github.event.repository.private == true }}
     runs-on: macos-15
     timeout-minutes: 30
     steps:
@@ -21,6 +20,18 @@ jobs:
           path: upstream
       - name: Prepare project generator
         run: command -v xcodegen >/dev/null || brew install xcodegen
+      - name: Prepare protected artifact output for public repositories
+        if: ${{ github.event.repository.private == false }}
+        env:
+          IPA_ARCHIVE_PASSWORD: ${{ secrets.IPA_ARCHIVE_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ${#IPA_ARCHIVE_PASSWORD} -lt 20 ]]; then
+            echo "Set IPA_ARCHIVE_PASSWORD to a strong independent password of at least 20 characters."
+            exit 1
+          fi
+          command -v 7zz >/dev/null || brew install sevenzip
       - name: Stage separately issued, authorized MFi materials
         working-directory: upstream
         env:
@@ -56,6 +67,25 @@ jobs:
           ditto "$APP" "$RUNNER_TEMP/RelocPackage/Payload/Reloc.app"
           (cd "$RUNNER_TEMP/RelocPackage" && /usr/bin/zip -q -r -y "$RUNNER_TEMP/Reloc-authorized-unsigned.ipa" Payload)
           unzip -tq "$RUNNER_TEMP/Reloc-authorized-unsigned.ipa"
+      - name: Encrypt artifact for public repositories
+        if: ${{ success() && github.event.repository.private == false }}
+        env:
+          IPA_ARCHIVE_PASSWORD: ${{ secrets.IPA_ARCHIVE_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          7zz a -t7z -mhe=on "-p$IPA_ARCHIVE_PASSWORD" Reloc-authorized-encrypted.7z Reloc-authorized-unsigned.ipa
+          7zz t "-p$IPA_ARCHIVE_PASSWORD" Reloc-authorized-encrypted.7z
+      - name: Upload encrypted artifact from public repositories
+        if: ${{ success() && github.event.repository.private == false }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reloc-authorized-encrypted
+          path: ${{ runner.temp }}/Reloc-authorized-encrypted.7z
+          retention-days: 1
+          if-no-files-found: error
       - name: Upload private IPA only
         if: ${{ success() && github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
@@ -70,4 +100,4 @@ jobs:
         run: |
           rm -f upstream/Reloc/Resources/MFi/certificate.p7b upstream/Reloc/Resources/MFi/identity.pk8
           rm -rf "$RUNNER_TEMP/RelocAuthorized" "$RUNNER_TEMP/RelocPackage"
-          rm -f "$RUNNER_TEMP/Reloc-authorized-unsigned.ipa"
+          rm -f "$RUNNER_TEMP/Reloc-authorized-unsigned.ipa" "$RUNNER_TEMP/Reloc-authorized-encrypted.7z"
