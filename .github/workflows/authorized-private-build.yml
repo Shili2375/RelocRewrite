@@ -1,4 +1,4 @@
-name: Authorized Reloc build (protected output)
+name: Authorized PathLab build (protected output)
 
 on:
   workflow_dispatch:
@@ -11,6 +11,11 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 30
     steps:
+      - name: Check out branding overlay
+        uses: actions/checkout@v4
+        with:
+          path: overlay
+          persist-credentials: false
       - name: Check out pinned upstream source
         uses: actions/checkout@v4
         with:
@@ -18,6 +23,9 @@ jobs:
           ref: 31d43fbf108f0202c2188f699c5fa0e3b0a8bd67
           persist-credentials: false
           path: upstream
+      - name: Apply PathLab display branding
+        run: |
+          python3 overlay/scripts/apply-branding.py --source upstream --icon overlay/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png
       - name: Prepare project generator
         run: command -v xcodegen >/dev/null || brew install xcodegen
       - name: Prepare protected artifact output for public repositories
@@ -54,6 +62,11 @@ jobs:
           set -euo pipefail
           xcodegen generate
           xcodebuild build -project Reloc.xcodeproj -scheme Reloc -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/RelocAuthorized" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+      - name: Verify display branding
+        run: |
+          APP="$RUNNER_TEMP/RelocAuthorized/Build/Products/Release-iphoneos/Reloc.app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$APP/Info.plist")" = PathLab
+          test -s "$APP/Assets.car"
       - name: Package private unsigned artifact
         shell: bash
         run: |
@@ -65,8 +78,8 @@ jobs:
           test -s "$APP/MFi/identity.pk8"
           mkdir -p "$RUNNER_TEMP/RelocPackage/Payload"
           ditto "$APP" "$RUNNER_TEMP/RelocPackage/Payload/Reloc.app"
-          (cd "$RUNNER_TEMP/RelocPackage" && /usr/bin/zip -q -r -y "$RUNNER_TEMP/Reloc-authorized-unsigned.ipa" Payload)
-          unzip -tq "$RUNNER_TEMP/Reloc-authorized-unsigned.ipa"
+          (cd "$RUNNER_TEMP/RelocPackage" && /usr/bin/zip -q -r -y "$RUNNER_TEMP/PathLab-authorized-unsigned.ipa" Payload)
+          unzip -tq "$RUNNER_TEMP/PathLab-authorized-unsigned.ipa"
       - name: Encrypt artifact for public repositories
         if: ${{ success() && github.event.repository.private == false }}
         env:
@@ -76,22 +89,22 @@ jobs:
           set -euo pipefail
           umask 077
           cd "$RUNNER_TEMP"
-          7zz a -t7z -mhe=on "-p$IPA_ARCHIVE_PASSWORD" Reloc-authorized-encrypted.7z Reloc-authorized-unsigned.ipa
-          7zz t "-p$IPA_ARCHIVE_PASSWORD" Reloc-authorized-encrypted.7z
+          7zz a -t7z -mhe=on "-p$IPA_ARCHIVE_PASSWORD" PathLab-authorized-encrypted.7z PathLab-authorized-unsigned.ipa
+          7zz t "-p$IPA_ARCHIVE_PASSWORD" PathLab-authorized-encrypted.7z
       - name: Upload encrypted artifact from public repositories
         if: ${{ success() && github.event.repository.private == false }}
         uses: actions/upload-artifact@v4
         with:
-          name: Reloc-authorized-encrypted
-          path: ${{ runner.temp }}/Reloc-authorized-encrypted.7z
+          name: PathLab-authorized-encrypted
+          path: ${{ runner.temp }}/PathLab-authorized-encrypted.7z
           retention-days: 1
           if-no-files-found: error
       - name: Upload private IPA only
         if: ${{ success() && github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
         with:
-          name: Reloc-authorized-unsigned
-          path: ${{ runner.temp }}/Reloc-authorized-unsigned.ipa
+          name: PathLab-authorized-unsigned
+          path: ${{ runner.temp }}/PathLab-authorized-unsigned.ipa
           retention-days: 1
           if-no-files-found: error
       - name: Remove staged material
@@ -100,4 +113,4 @@ jobs:
         run: |
           rm -f upstream/Reloc/Resources/MFi/certificate.p7b upstream/Reloc/Resources/MFi/identity.pk8
           rm -rf "$RUNNER_TEMP/RelocAuthorized" "$RUNNER_TEMP/RelocPackage"
-          rm -f "$RUNNER_TEMP/Reloc-authorized-unsigned.ipa" "$RUNNER_TEMP/Reloc-authorized-encrypted.7z"
+          rm -f "$RUNNER_TEMP/PathLab-authorized-unsigned.ipa" "$RUNNER_TEMP/PathLab-authorized-encrypted.7z"

@@ -1,0 +1,49 @@
+name: Verify PathLab branding and upstream source
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/apply-branding.py'
+      - '.github/workflows/verify-branding.yml'
+      - 'App/Assets.xcassets/AppIcon.appiconset/AppIcon.png'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: overlay
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Reukix/Reloc
+          ref: 31d43fbf108f0202c2188f699c5fa0e3b0a8bd67
+          path: upstream
+          persist-credentials: false
+      - name: Apply branding and check untouched core
+        run: |
+          set -euo pipefail
+          python3 overlay/scripts/apply-branding.py --source upstream --icon overlay/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          test ! -e upstream/Reloc/Resources/MFi/identity.pk8
+          test ! -e upstream/Reloc/Resources/MFi/certificate.p7b
+      - name: Build without credentials for compile verification
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+          xcodebuild build -project Reloc.xcodeproj -scheme Reloc -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/PathLabVerify" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+      - name: Verify compiled metadata
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/PathLabVerify/Build/Products/Release-iphoneos/Reloc.app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$app/Info.plist")" = PathLab
+          test -s "$app/Assets.car"
+          test -f "$app/Reloc"
+          echo "PathLab branding compiled; no credential-bearing artifact published."
