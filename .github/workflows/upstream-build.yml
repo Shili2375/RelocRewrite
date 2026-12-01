@@ -1,0 +1,51 @@
+name: Verify original Reloc v1.0.7 source build
+
+on:
+  push:
+    branches: [upstream-v1.0.7]
+    paths:
+      - '.github/workflows/upstream-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upstream-build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Check out the pinned upstream source
+        uses: actions/checkout@v4
+        with:
+          repository: Reukix/Reloc
+          ref: 31d43fbf108f0202c2188f699c5fa0e3b0a8bd67
+          path: upstream
+          persist-credentials: false
+      - name: Check source revision and credential exclusion
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "31d43fbf108f0202c2188f699c5fa0e3b0a8bd67"
+          test -f LICENSE
+          test ! -e Reloc/Resources/MFi/identity.pk8
+          test ! -e Reloc/Resources/MFi/certificate.p7b
+          xcodebuild -version
+      - name: Generate original Xcode project
+        working-directory: upstream
+        run: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+      - name: Verify original iOS source compilation only
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Reloc.xcodeproj \
+            -scheme Reloc \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/RelocOriginalBuild" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+          echo "Source build only. No authentication credentials, installable IPA or device runtime verification."
